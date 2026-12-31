@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#101b2b" />
+    <link rel="icon" href="data:," />
+    <title>回忆漫游指南 · 88路冬夜特别篇</title>
+    <script type="module" crossorigin src="/assets/winter-DyGS9Ouh.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/Case-CAt7oP4J.js">
+    <link rel="modulepreload" crossorigin href="/assets/main-C2MBJ5mJ.js">
+    <link rel="stylesheet" crossorigin href="/assets/main-CDBNLy9U.css">
+    <link rel="stylesheet" crossorigin href="/assets/winter-5VS8XWDE.css">
+  </head>
+  <body data-start="beijing" data-gift="office">
+    <script>
+      if (new URLSearchParams(location.search).has('free')) document.body.removeAttribute('data-gift');
+      {
+        const reportBoot = (msg) => {
+          const btn = document.getElementById('wlStart');
+          const go = document.getElementById('wlGo');
+          if (!btn || !btn.disabled || !go) return;
+          go.textContent = '启动受阻';
+          const box = document.getElementById('wlBootErr') || document.createElement('div');
+          box.id = 'wlBootErr';
+          box.style.cssText = 'margin:10px 0 0;font-size:12px;color:#ffd0b0;opacity:.92;max-width:46ch;line-height:1.65';
+          const webgl = /webgl/i.test(String(msg));
+          box.textContent =
+            (webgl
+              ? '浏览器暂时未能开启 3D 画面（可能是同时打开的 3D 标签页较多或图形进程暂停）。关闭多余标签页或重启浏览器后再试即可。'
+              : '画面加载遇到一点小波折，轻点右侧重试或刷新页面即可继续。') + ' ';
+          const retry = document.createElement('button');
+          retry.type = 'button';
+          retry.textContent = '重新尝试';
+          retry.style.cssText =
+            'margin-left:6px;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,216,176,.55);background:rgba(255,216,176,.14);color:#ffe8cc;font-size:12px;cursor:pointer';
+          retry.onclick = () => location.reload();
+          box.append(retry);
+          document.getElementById('wlBegin')?.append(box);
+        };
+        window.addEventListener('error', (e) => reportBoot(e.message || '脚本加载失败'), true);
+        window.addEventListener('unhandledrejection', (e) => reportBoot(e.reason?.message || e.reason || '初始化异常'));
+      }
+    </script>
+    <main id="app" aria-label="回忆漫游指南"></main>
+    <div id="wl">
+      <svg aria-hidden="true" style="display: none" viewBox="0 0 32 32">
+        <symbol id="leaf88" viewBox="0 0 36 36">
+          <path
+            fill="currentColor"
+            d="M18 24Q14 19 6 18C-6 12 9-1 16 4L18 10 20 4C30-1 40 13 30 18Q21 19 18 24Z"
+          />
+          <path d="M18 23Q17 29 23 34" stroke="currentColor" stroke-width="1.5" fill="none" />
+          <path
+            d="M18 22 7 10M18 22 12 6M18 22 24 5M18 22 30 10"
+            fill="none"
+            stroke="#361b12"
+            stroke-width=".65"
+            opacity=".64"
+          />
+        </symbol>
+        <symbol id="go88" viewBox="0 0 28 18">
+          <path d="M1 9H26M18 2L26 9 18 16" fill="none" stroke="currentColor" stroke-width="1.5" />
+        </symbol>
+        <symbol id="camera88" viewBox="0 0 24 24">
+          <path
+            d="M2 7H6L8 4H16L18 7H22V20H2Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.45"
+            stroke-linejoin="round"
+          />
+          <circle cx="12" cy="13" r="4.1" stroke="currentColor" fill="none" stroke-width="1.45" />
+        </symbol>
+      </svg>
+      <section id="wlOffice">
+        <div class="wl-cover">
+          <div class="wl-line"><span>88</span>回忆漫游指南<i></i>冬夜特别篇</div>
+          <h1>回忆<br />漫游指南<span>。</span></h1>
+          <div class="wl-small">T H E　W I N T E R　L I N E</div>
+          <div id="wlBegin">
+            <button class="wl-ticket" id="wlStart" disabled>
+              <span id="wlGo">正在等车</span><svg><use href="#go88" /></svg>
+            </button>
+            <button id="wlContinue" class="wl-link" hidden>继续上次的旅程</button>
+          </div>
+          <p id="wlMessage" hidden><small>周小满　·　刚刚</small>到楼下了。</p>
+        </div>
+        <nav id="wlShortcuts" aria-label="章节直达">
+          <button id="wlFire" class="wl-link" disabled>放烟花</button>
+          <button id="wlSki" class="wl-link" disabled>去滑雪</button>
+          <button id="wlSunset" class="wl-link" disabled>追落日</button>
+        </nav>
+        <div class="wl-office-time">北京　·　东三环<i></i>2026　/　12</div>
+      </section>
+      <div id="wlPane" hidden>
+        <img id="wlView" src="/solstice/first-snow.webp" alt="林栗和小满在车窗边，远处是禾木的雪桥" />
+        <canvas id="wlFrost" aria-label="在玻璃上拖动，擦开水汽"></canvas>
+      </div>
+      <div id="wlCurtain"></div>
+      <div id="wlGrade"></div>
+      <header id="wlHeader" hidden>
+        <div id="wlDistrict"></div>
+        <h2 id="wlPlace"></h2>
+        <button id="wlPrev" hidden title="回上一站（Backspace）"></button>
+        <div id="wlWindows" hidden><i></i><i></i><i></i><i></i><i></i></div>
+      </header>
+      <div id="wlClock" hidden></div>
+      <div id="wlToolbar">
+        <button id="wlCoop" type="button" hidden aria-pressed="true" aria-label="切换单人或双人模式">双人同屏</button>
+        <button id="wlSong" hidden aria-haspopup="dialog" aria-controls="wlMusic">
+          <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.5" fill="none">
+            <circle cx="12" cy="12" r="9.4" /><circle cx="12" cy="12" r="2.5" />
+            <path d="M5.6 12a6.4 6.4 0 0 1 6.4-6.4M18.4 12a6.4 6.4 0 0 1-6.4 6.4" />
+          </svg>点灯配乐
+        </button>
+        <button id="wlBack" class="wl-quiet" hidden>坐车回去</button>
+        <button class="wl-orb" id="wlSnap" title="拍照 K" aria-label="拍照" hidden>
+          <svg><use href="#camera88" /></svg>
+        </button>
+        <button class="wl-orb" id="wlAudio" title="音乐 M" aria-label="开关音乐" aria-pressed="true">
+          <span></span><span></span><span></span><span></span>
+        </button>
+        <button class="wl-orb" id="wlFull" title="全屏" aria-label="全屏">
+          <svg viewBox="0 0 24 24">
+            <path
+              stroke="currentColor"
+              stroke-width="1.5"
+              fill="none"
+              d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"
+            />
+          </svg>
+        </button>
+      </div>
+      <dialog id="wlMusic" aria-labelledby="wlMusicTitle">
+        <button id="wlSongClose" aria-label="回到游戏" autofocus>×</button>
+        <div class="wl-label">REGENT STREET　／　LONDON</div>
+        <h2 id="wlMusicTitle">灯亮时，听哪一段？</h2>
+        <div class="wl-disc-row">
+          <button id="wlSongPlay" disabled aria-label="试听" aria-pressed="false"><span>▶</span></button>
+          <div>
+            <strong id="wlSongTitle">初雪</strong>
+            <button id="wlPick">选择本地音乐</button>
+            <button id="wlResetSong" hidden>换回初雪</button>
+          </div>
+        </div>
+        <input type="file" id="wlSongFile" hidden accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" />
+        <label for="wlCue">片段起点 <output id="wlFrom">00:00.0</output></label>
+        <input type="range" id="wlCue" min="0" max="0" step="0.1" value="0" disabled />
+        <div id="wlSongTiming"><span>天使灯亮起</span><output id="wlAt">00:05.0</output></div>
+        <p id="wlSongNote" role="status">播放 5 秒后亮灯，整段演出 22.5 秒。</p>
+        <div class="wl-send">
+          <button class="wl-next" id="wlSongSave" disabled>另存带音乐的游戏　↓</button>
+          <small id="wlSongTip">只保存选中的片段，音频不会上传。</small>
+        </div>
+      </dialog>
+      <div id="wlFinder" hidden></div>
+      <div id="wlDuoBar" hidden>
+        <div><strong id="wlLeftName">林栗</strong><span>W A S D</span><small>Q 挥手　F 贴贴　R 跳</small></div>
+        <button id="wlSwap" type="button" title="按 Tab 互换角色" aria-label="交换两人的按键">
+          <svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6H21L16 1 M22 14H3L8 19"/></svg>
+          <small>互换</small>
+        </button>
+        <div><strong id="wlRightName">周小满</strong><span>↑ ↓ ← →</span><small>/ 挥手　. 贴贴　, 跳</small></div>
+      </div>
+      <div id="wlFlash"></div>
+      <div id="wlPreview" hidden><img alt="刚刚拍下的合影" /></div>
+      <div id="wlPrompt" hidden></div>
+      <div id="wlTrail" hidden>
+        <div id="wlClue" role="status"></div>
+        <div id="wlTrack" hidden><b></b><i></i></div>
+        <div class="wl-buttons">
+          <button id="wlFind" type="button"><kbd>E</kbd><span></span></button>
+            <button id="wlSnow" type="button" hidden><kbd>H</kbd> 霁雪坡</button>
+          <button id="wlChoice" type="button" hidden><kbd>Q</kbd>给等车的人</button>
+        </div>
+      </div>
+      <div id="wlAfter" hidden></div>
+      <section id="wlCoast" hidden aria-label="镰仓湘南 · 落日追电车">
+        <div class="sea-top"><small>SHONAN　 /　 17:42</small><h2 id="wlSeaPlace"></h2>
+        <div id="wlSeaSpeed"></div><div class="sea-bar"></div></div>
+        <div class="sea-footer"><div id="wlSeaHint"></div>
+          <div><button id="wlSeaExit">回到片头</button>
+          <button id="wlSeaAgain">再骑一次</button><button id="wlSeaFace"></button>
+          <button id="wlSeaNext" hidden>88 路 · 去吴哥窟</button>
+          <button id="wlSeaAct"></button></div>
+        </div>
+      </section>
+      <section id="wlDetour" hidden aria-label="禾木支线">
+        <span class="dr-pin" id="wlWest">林栗</span><span class="dr-pin" id="wlEast">小满</span>
+        <div class="dr-title"><small id="wlRunTitle"></small><h2 id="wlRunName"></h2>
+          <div id="wlTokens"></div></div>
+        <div class="dr-bottom">
+          <div class="dr-copy"><small id="wlRunBest"></small><div id="wlRunHint" role="status"></div></div>
+          <div class="dr-buttons">
+            <button id="wlRunExit">回禾木</button><button id="wlRunAgain" hidden>再滑一次</button>
+            <button id="wlRunStub" hidden>滑雪票根</button>
+            <button id="wlRunFire" hidden>一起放烟花</button>
+            <button id="wlRunFace" hidden>合照</button><button id="wlRunAct"></button>
+          </div>
+        </div>
+      </section>
+      <button id="wlBoard" hidden></button>
+      <div id="wlActions" hidden>
+        <button id="wlAlt" class="wl-quiet" hidden></button>
+        <button id="wlNext" class="wl-next">
+          <span></span><svg><use href="#go88" /></svg>
+        </button>
+      </div>
+      <button id="wlSkip" class="wl-link" hidden>轻轻翻过　›</button>
+      <section id="wlAlbum" aria-label="旅行手账" hidden>
+        <div class="wl-diary">
+          <div id="wlLeft" class="wl-page">
+            <div class="wl-stamp">88</div>
+            <div id="wlPhotos"></div>
+          </div>
+          <div id="wlRight" class="wl-page">
+            <div class="wl-line"><span>88</span>冬夜特别班车<i></i>回程</div>
+            <h2>
+              冬天深处 <svg><use href="#go88" /></svg> 老地方
+            </h2>
+            <div class="wl-roll">
+              <div>2026<em>23:57:48</em></div>
+              <div>2027<em>00:00:00</em></div>
+            </div>
+            <div class="wl-receipt" id="wlReceipt">车内经过　132 秒　　双人票　01A + 01B</div>
+            <button id="wlInsert" aria-label="在空白处贴一张照片">
+              <svg><use href="#leaf88" /></svg><span>＋　留给下一次</span>
+            </button>
+            <button class="wl-link" id="wlRemove" hidden>取下照片</button>
+            <input type="file" accept="image/jpeg,image/png,image/webp" id="wlFile" hidden />
+          </div>
+        </div>
+        <div id="wlRevisit">轻点照片，回到那一站</div>
+        <div class="wl-bottom">
+          <button class="wl-link" id="wlReplay">重新出发</button
+          ><button class="wl-next" id="wlSave">保存手账　↓</button
+          ><button class="wl-next" id="wlPostcard">导出纪念明信片</button
+          ><button class="wl-link" id="wlFree" hidden>自由漫游</button>
+        </div>
+      </section>
+      <div id="wlToast" role="status" hidden></div>
+      <div id="wlPadL" class="wl-pad left" hidden>
+        <button id="wlP1A" type="button" aria-label="林栗动作">贴贴</button>
+        <button id="wlP1B" type="button" aria-label="林栗跳跃">跳</button>
+      </div>
+      <div id="wlPadR" class="wl-pad right" hidden>
+        <button id="wlP2A" type="button" aria-label="小满动作">贴贴</button>
+        <button id="wlP2B" type="button" aria-label="小满跳跃">跳</button>
+      </div>
+    </div>
+  </body>
+</html>
